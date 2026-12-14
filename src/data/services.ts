@@ -44,12 +44,17 @@ export type Service = {
   signs?: string[];    // "Signs you need this" symptoms
   brands?: string[];   // equipment brands serviced/installed
   parent?: string;     // slug of the overview page this belongs under
-  children?: string[]; // slugs of the repair/install/maintenance pages under this one
+  children?: string[]; // slugs of the repair/install/maintenance pages under this one  keyword?: string;    // fuller search phrase used in section headings ("Air Conditioner Repair"); falls back to name
+  equipment?: string;  // noun for the brands heading: "<equipment> Brands We Repair"
+  signsHeading?: string; // override for the "Signs You Need …" heading when the default reads badly
+  brandsHeading?: string; // override for the "<equipment> Brands We …" heading
+  sections?: { heading: string; body: string[] }[]; // extra H2 sections (process, options, cost…) shown after the intro
 };
 
 export const services: Service[] = [
   {
     slug: "hvac",
+    equipment: "HVAC",
     name: "HVAC Systems",
     h1: "HVAC Systems for San Jose Homes: Your Options Explained",
     title: "HVAC Systems San Jose | Heating & Cooling Options | Promax",
@@ -106,11 +111,13 @@ export const services: Service[] = [
   },
   {
     slug: "air-conditioner",
+    keyword: "Air Conditioning Services",
+    equipment: "Air Conditioner",
     name: "Air Conditioner",
     h1: "Air Conditioning Services in San Jose, CA",
-    title: "AC Services San Jose, CA | Repair, Install, Tune-Up | Promax",
+    title: "Air Conditioning Services in San Jose, CA | Promax",
     metaDesc:
-      "Licensed AC services in San Jose: same-day air conditioner repair, energy-efficient installation & maintenance across Santa Clara County. Call (669) 777-1997.",
+      "Air conditioning services in San Jose: licensed AC repair, energy-efficient installation and maintenance across Santa Clara County. Call (669) 777-1997.",
     sub: "Is your cooling system in San Jose (Santa Clara County, Bay Area) not keeping up? Our licensed techs handle repair, installation, and maintenance.",
     image: "/images/hva2.jpg",
     primary: true,
@@ -143,6 +150,8 @@ export const services: Service[] = [
   },
   {
     slug: "furnace",
+    keyword: "Furnace Services",
+    equipment: "Furnace",
     name: "Furnace",
     h1: "Heating & Furnace Services in San Jose, CA",
     title: "Furnace Services San Jose | Repair & Installation | Promax",
@@ -152,7 +161,7 @@ export const services: Service[] = [
     image: "/images/hva3.jpg",
     primary: true,
     kind: "overview",
-    children: ["furnace-repair", "furnace-installation"],
+    children: ["furnace-repair", "furnace-installation", "furnace-maintenance", "emergency-furnace-repair"],
     body: [
       "Bay Area winters may be mild, but a dead furnace on a 38° January morning in San Jose is still an emergency. Promax Service Group delivers fast, honest furnace service across San Jose and Santa Clara County: emergency heating repair, high-efficiency furnace installation, annual safety inspections, and heat pump conversions for homeowners ready to go all-electric.",
       "Our EPA-certified technicians work on all gas and electric furnace brands and install 80%–96%+ AFUE Bryant systems sized correctly for your home. Every heating repair includes a combustion safety check and carbon monoxide test — because a safe furnace matters as much as a warm house.",
@@ -180,6 +189,8 @@ export const services: Service[] = [
   },
   {
     slug: "heat-pump",
+    keyword: "Heat Pump Installation",
+    equipment: "Heat Pump",
     name: "Heat Pump",
     h1: "Heat Pump Installation in San Jose, CA",
     title: "Heat Pump Installation San Jose, CA | Promax Service",
@@ -189,7 +200,7 @@ export const services: Service[] = [
     image: "/images/hva4.jpg",
     primary: true,
     kind: "overview",
-    children: ["heat-pump-repair"],
+    children: ["heat-pump-repair", "heat-pump-maintenance"],
     body: [
       "Heat pumps are the fastest-growing home comfort upgrade in the Bay Area — one system that heats in winter, cools in summer, and runs 2–4× more efficiently than a gas furnace. Promax Service Group installs ducted and ductless heat pumps across San Jose, Cupertino, Sunnyvale, and Santa Clara County, from single-room mini splits to whole-home all-electric conversions.",
       "As a Mitsubishi Diamond Contractor, we install cold-climate hyper-heat systems that hold full capacity even on the coldest Bay Area nights. Rebate programs shift constantly — TECH Clean California funding is currently exhausted statewide, and the federal 25C tax credit ended for installations after December 31, 2025 — so we check every rebate and incentive you actually qualify for at your free estimate instead of quoting numbers that may no longer apply.",
@@ -235,11 +246,13 @@ export const services: Service[] = [
   },
   {
     slug: "water-heater",
+    keyword: "Water Heater Services",
+    equipment: "Water Heater",
     name: "Water Heater",
     h1: "Water Heater Services in San Jose, CA",
     title: "Water Heater San Jose | Repair, Install, Replace | Promax",
     metaDesc:
-      "Water heater repair, replacement & installation in San Jose — tank, tankless & heat pump models. Same-week service, upfront pricing. Call (669) 777-1997.",
+      "Water heater repair, replacement & installation in San Jose — tank, tankless & heat pump models. Same-day service for no-hot-water calls. (669) 777-1997.",
     sub: "No hot water for that morning shower? We repair, replace, and install tank and heat-pump water heaters across the Bay Area.",
     image: "/images/hva5.jpg",
     primary: true,
@@ -295,16 +308,19 @@ export const services: Service[] = [
   },
   {
     slug: "ductless-split-systems",
+    signsHeading: "Signs a Ductless Mini Split System Is the Right Fit",
+    keyword: "Ductless Mini Split Systems",
+    equipment: "Mini Split",
     name: "Ductless Split Systems",
     h1: "Ductless Mini Split Systems in San Jose, CA",
-    title: "Ductless Mini Split Installation San Jose | Promax Service",
+    title: "Ductless Mini Split Systems San Jose | Install & Repair",
     metaDesc:
-      "Ductless mini split installation & repair in San Jose. Mitsubishi Diamond Contractor — single & multi-zone systems for ADUs, additions & older homes.",
+      "Ductless mini split systems installed and repaired in San Jose by a Mitsubishi Diamond Contractor: single & multi-zone for ADUs, additions & older homes.",
     sub: "Efficient, quiet cooling and heating without ripping out walls — ideal for additions, older homes, and room-by-room comfort.",
     image: "/images/hva6.jpg",
     primary: true,
     kind: "overview",
-    children: ["mini-split-repair"],
+    children: ["mini-split-installation", "mini-split-repair", "mitsubishi-mini-split"],
     body: [
       "No ducts? No problem. Ductless mini split systems deliver whisper-quiet heating and cooling to any room — perfect for San Jose's older Willow Glen and Naglee Park homes, garage conversions, ADUs, home offices, and additions where extending ductwork isn't practical. One outdoor unit can serve up to eight indoor zones, each with its own remote and temperature.",
       "Promax is a Mitsubishi Diamond Contractor — the highest tier of factory training and warranty backing Mitsubishi offers — and we also install Daikin, Bryant, and Cooper & Hunter ductless systems. Installation is clean and fast: most single-zone mini splits are running the same day, with only a 3-inch line-set opening in the wall.",
@@ -350,6 +366,7 @@ export const services: Service[] = [
   },
   {
     slug: "vrf-installation-system",
+    equipment: "VRF",
     name: "VRF / VRV Systems",
     h1: "VRF / VRV System Installation in San Jose, CA",
     title: "VRF & VRV System Installation San Jose | Promax Service",
@@ -386,6 +403,7 @@ export const services: Service[] = [
   },
   {
     slug: "rooftop-package-unit",
+    equipment: "Rooftop Unit",
     name: "Rooftop Package Units",
     h1: "Rooftop Package Unit Services in San Jose, CA",
     title: "Rooftop HVAC Units San Jose | Commercial | Promax",
@@ -422,11 +440,12 @@ export const services: Service[] = [
   },
   {
     slug: "hvac-ductwork",
+    keyword: "Air Duct & Ductwork Service",
     name: "HVAC Ductwork",
-    h1: "HVAC Ductwork Installation & Sealing in San Jose, CA",
-    title: "Ductwork Installation & Repair San Jose | Promax Service",
+    h1: "Air Duct & HVAC Ductwork Installation in San Jose, CA",
+    title: "Air Duct Installation & Repair San Jose | Promax",
     metaDesc:
-      "Duct installation, replacement, sealing & balancing in San Jose. Fix uneven rooms and high bills — up to 30% of conditioned air leaks from old ducts.",
+      "Air duct installation, replacement, sealing & balancing in San Jose. Fix uneven rooms and high bills — leaky ducts can waste 20–30% of conditioned air.",
     sub: "Struggling with uneven airflow or high energy bills? We design, repair, and seal ductwork for balanced comfort in every room.",
     image: "/images/hva9.jpg",
     primary: true,
@@ -494,6 +513,7 @@ export const services: Service[] = [
   },
   {
     slug: "indoor-air-quality-system",
+    keyword: "Indoor Air Quality Systems",
     name: "Indoor Air Quality",
     h1: "Indoor Air Quality Systems in San Jose, CA",
     title: "Indoor Air Quality Solutions San Jose | Filters, UV, ERV",
@@ -532,11 +552,13 @@ export const services: Service[] = [
   // Secondary / detailed service pages (routed, not on the homepage grid)
   {
     slug: "air-conditioner-repair",
+    keyword: "Air Conditioner Repair",
+    equipment: "Air Conditioner",
     name: "AC Repair",
     h1: "Air Conditioner Repair in San Jose, CA",
-    title: "AC Repair San Jose, CA | Same-Day Service | Promax",
+    title: "AC Repair San Jose | Same-Day Air Conditioner Repair",
     metaDesc:
-      "Same-day AC repair in San Jose. Weak airflow, warm air, strange noises — licensed techs fix all brands with upfront pricing. Call (669) 777-1997 today.",
+      "Air conditioner repair in San Jose — same-day AC service for warm air, weak airflow and strange noises. Licensed techs, all brands. Call (669) 777-1997.",
     sub: "Is your AC acting up just as summer heats up in San Jose? Strange noises, weak airflow, or a total shutdown? We fix it fast.",
     image: "/images/hva2.jpg",
     primary: true,
@@ -587,11 +609,12 @@ export const services: Service[] = [
   },
   {
     slug: "air-conditioner-installation",
+    equipment: "Air Conditioner",
     name: "AC Installation",
     h1: "AC Installation in San Jose, CA",
-    title: "AC Installation San Jose | Energy-Efficient Systems | Promax",
+    title: "AC Installation San Jose | Energy-Efficient | Promax",
     metaDesc:
-      "New air conditioner installation in San Jose — properly sized, SEER2-rated systems installed to code with permits & HERS testing. Free in-home estimates.",
+      "AC installation in San Jose — properly sized, SEER2-rated air conditioners installed to code with permits and HERS testing. Free in-home estimates.",
     sub: "Ready to upgrade an aging unit or add a new AC to your San Jose home? We size and install the right system for you.",
     image: "/images/hva1.jpg",
     kind: "install",
@@ -639,9 +662,10 @@ export const services: Service[] = [
   },
   {
     slug: "air-conditioner-maintenance",
+    equipment: "Air Conditioner",
     name: "AC Maintenance",
     h1: "AC Maintenance & Tune-Ups in San Jose, CA",
-    title: "AC Tune-Up San Jose | Prevent Summer Breakdowns | Promax",
+    title: "AC Maintenance San Jose | $99 AC Tune-Up | Promax",
     metaDesc:
       "Professional AC maintenance in San Jose — 21-point tune-up restores efficiency, prevents breakdowns & keeps warranties valid. Book your spring tune-up.",
     sub: "Fed up with surprise AC breakdowns when San Jose hits triple digits? Routine tune-ups keep your system running strong.",
@@ -675,11 +699,13 @@ export const services: Service[] = [
   },
   {
     slug: "emergency-ac-repair",
+    keyword: "Emergency AC Unit Repair",
+    equipment: "Air Conditioner",
     name: "Emergency AC Repair",
     h1: "Emergency AC Repair in San Jose, CA",
     title: "Emergency AC Repair San Jose | 7 Days a Week | Promax",
     metaDesc:
-      "Emergency AC repair in San Jose, CA. Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week. Call (669) 777-1997 now.",
+      "Emergency AC unit repair in San Jose. Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week. Call Promax at (669) 777-1997.",
     sub: "AC down on a 95–100°F South Bay afternoon? Call now. Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week.",
     image: "/images/hva2.jpg",
     kind: "repair",
@@ -735,6 +761,7 @@ export const services: Service[] = [
   },
   {
     slug: "furnace-repair",
+    equipment: "Furnace",
     name: "Furnace Repair",
     h1: "Furnace Repair in San Jose, CA",
     title: "Furnace Repair San Jose, CA | Fast & Honest | Promax",
@@ -790,9 +817,10 @@ export const services: Service[] = [
   },
   {
     slug: "furnace-installation",
+    equipment: "Furnace",
     name: "Furnace Installation",
     h1: "Furnace Installation in San Jose, CA",
-    title: "Furnace Installation San Jose | 96% AFUE Systems | Promax",
+    title: "Furnace Installation San Jose | 96% AFUE | Promax",
     metaDesc:
       "High-efficiency furnace installation in San Jose from a Bryant Factory Authorized Dealer. Correct sizing, permits & HERS testing. Free estimates, financing.",
     sub: "Thinking about a new furnace to conquer Bay Area chills? We install high-efficiency units that cut bills and even out heat.",
@@ -842,6 +870,7 @@ export const services: Service[] = [
   },
   {
     slug: "hvac-repair",
+    equipment: "HVAC",
     name: "HVAC Repair",
     h1: "HVAC Repair in San Jose, CA",
     title: "HVAC Repair San Jose, CA | Licensed Contractor | Promax",
@@ -894,9 +923,10 @@ export const services: Service[] = [
   },
   {
     slug: "hvac-installation",
+    equipment: "HVAC",
     name: "HVAC Installation",
     h1: "HVAC Installation in San Jose, CA",
-    title: "HVAC Installation San Jose | Full Systems & Zoning | Promax",
+    title: "HVAC Installation San Jose | Systems & Zoning | Promax",
     metaDesc:
       "Complete HVAC installation in San Jose — furnaces, ACs, heat pumps, ductwork & zoning designed and installed to code by licensed pros. Free estimates.",
     sub: "Frustrated by outdated HVAC equipment and skyrocketing bills? We handle full installs — ducts, zoning, and complete setup.",
@@ -930,6 +960,7 @@ export const services: Service[] = [
   },
   {
     slug: "hvac-maintenance",
+    equipment: "HVAC",
     name: "HVAC Maintenance",
     h1: "HVAC Maintenance & Tune-Ups in San Jose, CA",
     title: "HVAC Maintenance & Tune-Ups San Jose, CA | Promax",
@@ -991,9 +1022,10 @@ export const services: Service[] = [
   },
   {
     slug: "water-heater-repair",
+    equipment: "Water Heater",
     name: "Water Heater Repair",
     h1: "Water Heater Repair in San Jose, CA",
-    title: "Water Heater Repair San Jose | Same-Week Service | Promax",
+    title: "Water Heater Repair in San Jose | Same-Day Service",
     metaDesc:
       "No hot water? Water heater repair in San Jose for tank & tankless systems — pilots, elements, thermostats & leaks fixed fast. Call (669) 777-1997.",
     sub: "Cold shower surprise? We respond fast to restore hot water for your family — tank and tankless systems.",
@@ -1044,6 +1076,7 @@ export const services: Service[] = [
   },
   {
     slug: "water-heater-installation",
+    equipment: "Water Heater",
     name: "Water Heater Installation",
     h1: "Water Heater Installation in San Jose, CA",
     title: "Water Heater Installation San Jose, CA | Promax",
@@ -1095,6 +1128,8 @@ export const services: Service[] = [
   },
   {
     slug: "heat-pump-water-heater",
+    keyword: "Heat Pump Water Heater Installation",
+    equipment: "Heat Pump Water Heater",
     name: "Heat Pump Water Heater",
     h1: "Heat Pump Water Heater Installation in San Jose, CA",
     title: "Heat Pump Water Heater Installation San Jose | Promax",
@@ -1155,6 +1190,8 @@ export const services: Service[] = [
   },
   {
     slug: "tankless-water-heater",
+    keyword: "Tankless Water Heater Installation",
+    equipment: "Tankless Water Heater",
     name: "Tankless Water Heater",
     h1: "Tankless Water Heater Installation in San Jose, CA",
     title: "Tankless Water Heater Installation San Jose | Promax",
@@ -1215,6 +1252,7 @@ export const services: Service[] = [
   },
   {
     slug: "water-heater-replacement",
+    equipment: "Water Heater",
     name: "Water Heater Replacement",
     h1: "Water Heater Replacement in San Jose, CA",
     title: "Water Heater Replacement San Jose | Fast Swap | Promax",
@@ -1251,6 +1289,7 @@ export const services: Service[] = [
   },
   {
     slug: "mini-split-repair",
+    equipment: "Mini Split",
     name: "Mini Split Repair",
     h1: "Mini Split Repair in San Jose, CA",
     title: "Mini Split Repair San Jose, CA | All Brands | Promax",
@@ -1312,6 +1351,7 @@ export const services: Service[] = [
   },
   {
     slug: "heat-pump-repair",
+    equipment: "Heat Pump",
     name: "Heat Pump Repair",
     h1: "Heat Pump Repair in San Jose, CA",
     title: "Heat Pump Repair San Jose, CA | All Brands | Promax",
@@ -1372,9 +1412,11 @@ export const services: Service[] = [
   },
   {
     slug: "commercial-hvac",
+    keyword: "Commercial HVAC Service",
+    equipment: "Commercial HVAC",
     name: "Commercial HVAC",
     h1: "Commercial HVAC Services in San Jose, CA",
-    title: "Commercial HVAC in San Jose | Install & Service | Promax",
+    title: "Commercial HVAC San Jose | Service & Install | Promax",
     metaDesc:
       "Commercial HVAC contractor in San Jose — rooftop units, VRF, maintenance contracts and emergency service for offices and retail. (669) 777-1997.",
     sub: "Keep your tenants, staff, and customers comfortable — installation, replacement, and maintenance programs for commercial buildings across Silicon Valley.",
@@ -1405,12 +1447,440 @@ export const services: Service[] = [
       },
     ],
   },
+  // ── Added Dec 2026 from the SEO audit: each fills a gap in its cluster ──
+  {
+    slug: "mini-split-installation",
+    keyword: "Mini Split Installation",
+    equipment: "Mini Split",
+    name: "Mini Split Installation",
+    h1: "Mini Split Installation in San Jose, CA",
+    title: "Mini Split Installation San Jose | Ductless AC | Promax",
+    metaDesc:
+      "Mini split installation in San Jose by a licensed C-20 contractor: load calculation, permit, line set and startup. Book your free in-home estimate today.",
+    sub: "A licensed crew sizes the system, mounts the heads, runs the line set, pulls the permit and walks you through startup, with a free in-home estimate first.",
+    image: "/images/services/mini-split-installation-branch-box.jpg",
+    kind: "install",
+    parent: "ductless-split-systems",
+    body: [
+      "A ductless system is only as good as its install. The same unit can run quietly and evenly for years, or short-cycle and drip on your wall, depending on sizing, head placement and how the refrigerant lines were run. As a Mitsubishi Electric Diamond Contractor with a licensed C-20 crew, we handle the job from first measurement to final walkthrough. One team answers for every step.",
+      "This page covers the installation job itself. If you are still deciding whether ductless fits your home, our Ductless Split Systems page explains the technology and who it suits. Free in-home estimates on new systems and replacements start with a visit, and the price comes from your actual walls, panel and room layout rather than a guess over the phone.",
+    ],
+    sections: [
+      {
+        heading: "How Mini Split Installation Works, Step by Step",
+        body: [
+          "It starts with a site visit. We measure each space, note window area, insulation and sun exposure, and run a load calculation so capacity matches the room instead of a rule of thumb. We also look at your electrical panel, since the outdoor unit needs a dedicated circuit and the panel has to have room for the breaker. If it does not, we tell you at the estimate and the fix goes in the quote.",
+          "Next we pick locations. The indoor head goes where air reaches the room without blowing straight on a bed or desk, and the outdoor unit goes on a pad or wall bracket with clearance for airflow and service. The crew drills a small wall opening, runs the line set and control wire, and routes the condensate drain to fall away by gravity or through a pump. Before startup we pressure-test the lines with nitrogen and pull a vacuum, and the permit inspection is scheduled with the building department. At startup we confirm charge and airflow against the manufacturer's specs, then walk you through the remote, the app and the filter.",
+        ],
+      },
+      {
+        heading: "Single-Zone vs Multi-Zone Mini Split Installation and Head Styles",
+        body: [
+          "A single-zone system pairs one outdoor unit with one indoor head, which suits an ADU, garage conversion, office or a bedroom that never keeps up. A multi-zone system connects several heads to one outdoor unit, each with its own temperature setting. That means fewer units outside the house, but the heads share the outdoor unit's total capacity and the manufacturer limits which combinations are allowed. We choose the combination from the load calculation, not from the number of rooms alone.",
+          "The head style matters as much as the zone count. Wall-mounted heads are the most common and the easiest to install and service. Ceiling cassettes sit flush in the ceiling and spread air in several directions, which suits open rooms with enough joist space above. Floor-mounted units fit rooms where wall space is tight and put heat low to the ground. Concealed-duct heads hide above the ceiling and feed one or two small rooms through short ducts, leaving only a slim grille visible.",
+        ],
+      },
+      {
+        heading: "What Affects Mini Split Installation Cost and Timing",
+        body: [
+          "Typical installed prices run about $4,500 to $8,000 for a single-zone system and $12,000 to $25,000 or more for multi-zone, and a whole-home setup for a three-bedroom house typically lands around $15,000 to $22,000. Those are typical ranges, not quotes, and we confirm the real number on site. The biggest drivers are capacity, brand tier, line set length and routing, and electrical work such as a new circuit or a subpanel. Permits, testing, condensate management and line set covers are part of a proper job, so they are in the price rather than added later.",
+          "Timing follows the scope. A straightforward single-zone install can often be finished in a day, while a multi-zone job with several heads, long line set runs or panel work takes longer. We give you a schedule at the estimate. We check every rebate and incentive you qualify for at your free estimate.",
+        ],
+      },
+    ],
+    included: [
+      "On-site load calculation and room-by-room sizing before any equipment is chosen",
+      "Indoor head and outdoor unit placement plan, agreed with you before drilling",
+      "Mounting of the indoor heads and outdoor unit on a pad or wall bracket",
+      "Refrigerant line set, control wiring and condensate drain routing with neat line covers",
+      "Dedicated electrical circuit connection, disconnect and permit with inspection scheduled",
+      "Nitrogen pressure test, vacuum, startup, airflow check and a full walkthrough of the controls",
+    ],
+    signs: [
+      "A room, ADU or garage conversion that your central system cannot heat or cool well",
+      "An addition or sunroom with no ductwork run to it",
+      "Hot and cold spots between floors or at the far end of the house",
+      "Old window units or portable heaters carrying the load in a room",
+      "Aging or leaky ducts and you want to condition a space without relying on them",
+      "Different family members who want different temperatures in different rooms",
+    ],
+    brands: ["Mitsubishi Electric", "Gree", "Bryant", "Daikin", "Cooper & Hunter"],
+    faqs: [
+      {
+        q: "How long does a mini split installation take?",
+        a: "A simple single-zone system can often be done in a day. Multi-zone systems with several heads, long line set runs or panel work take longer. Your free estimate includes a schedule once we have seen the site.",
+      },
+      {
+        q: "Do I need a permit to install a mini split?",
+        a: "Yes, a mini split install needs a permit and a final inspection from your city or county building department. We pull the permit and schedule the inspection, and California also requires some system testing, which we handle. All of it is part of our scope, not an add-on at the end.",
+      },
+      {
+        q: "Do I need to upgrade my electrical panel for a ductless system?",
+        a: "The outdoor unit needs its own dedicated circuit, usually 240V, and some older panels have no room for it. We check the panel at the estimate. If a new circuit or a subpanel is needed, it is listed in your quote up front.",
+      },
+      {
+        q: "How much does mini split installation cost?",
+        a: "Typical installed prices are about $4,500 to $8,000 for a single-zone system and about $12,000 to $25,000 or more for multi-zone. Those are typical ranges, confirmed on site, since line set length, capacity and electrical work change the number. Free in-home estimates on new systems and replacements.",
+      },
+      {
+        q: "Where will the indoor and outdoor units go?",
+        a: "The indoor head goes where it can distribute air across the room without blowing directly on where you sit or sleep. The outdoor unit needs airflow clearance and service access, and the closer it is to the head, the shorter and cheaper the line set. We agree on both locations with you before we drill anything.",
+      },
+      {
+        q: "Can a mini split replace my central air conditioner?",
+        a: "In many homes a multi-zone system can heat and cool every room without ducts, though it depends on the layout and the load. We size it room by room and tell you plainly if a ducted system would serve you better. You can see finished jobs on the Our Work page.",
+      },
+    ],
+  },
+  {
+    slug: "mitsubishi-mini-split",
+    signsHeading: "Signs a Mitsubishi Mini Split Fits Your Home",
+    brandsHeading: "Mitsubishi Electric Lines We Install",
+    keyword: "Mitsubishi Mini Splits",
+    equipment: "Mitsubishi Mini Split",
+    name: "Mitsubishi Mini Splits",
+    h1: "Mitsubishi Mini Splits in San Jose, CA",
+    title: "Mitsubishi Mini Splits San Jose | Diamond Contractor",
+    metaDesc:
+      "Mitsubishi mini splits installed by a Mitsubishi Electric Diamond Contractor in San Jose. Heat, cool and Hyper-Heat options. Book a free in-home estimate.",
+    sub: "Quiet heating and cooling room by room, installed by a Mitsubishi Electric Diamond Contractor who can register your system for Mitsubishi's extended warranty.",
+    image: "/images/services/mitsubishi-outdoor-unit.jpg",
+    kind: "install",
+    parent: "ductless-split-systems",
+    body: [
+      "A Mitsubishi mini split is a ductless heat pump: one outdoor unit connected by a thin refrigerant line to one or more indoor units that heat and cool the room they sit in. With no ducts running through a hot attic or a dusty crawl space, the air you pay to condition arrives where you want it instead of leaking along the way. Homeowners comparing brands often choose Mitsubishi for quiet indoor units, steady room temperatures, and a wide range of indoor styles.",
+      "Promax is a Mitsubishi Electric Diamond Contractor, and that status matters when you are the one buying the system. It means our technicians have gone through Mitsubishi's factory training, and a system we install and register with Mitsubishi is eligible for the extended manufacturer warranty of up to 12 years on parts and compressor. If you are still weighing brands, our Ductless Split Systems page compares the options, and our Our Work page shows real installs from around the South Bay.",
+    ],
+    sections: [
+      {
+        heading: "How Mitsubishi Mini Splits Work",
+        body: [
+          "Every system has two halves. The outdoor unit holds the compressor, which moves refrigerant through a copper line set to the indoor unit, where a coil and a quiet fan send conditioned air into the room. In cooling mode the system pulls heat out of the room and releases it outside. In heating mode the cycle runs in reverse, which is why one system replaces both an air conditioner and a space heater.",
+          "Mitsubishi systems use an inverter-driven compressor. Instead of switching fully on and off, it slows down and speeds up to hold the temperature you set, so you avoid the blasts of air and temperature swings of an older unit. Hyper-Heat models, Mitsubishi's cold-climate line, hold full heating capacity down to 5°F, which is far colder than San Jose gets, so the heating side keeps up on the coldest winter mornings.",
+        ],
+      },
+      {
+        heading: "Mitsubishi Mini Split Types and Hyper-Heat Models",
+        body: [
+          "Mitsubishi makes an indoor unit for most room layouts. Wall units are the usual choice for a bedroom, garage office or ADU, and they mount high on the wall with a small line set behind them. Ceiling cassettes sit flush in the ceiling and blow in several directions, which suits open rooms and finished basements. Floor units work under windows or where wall space is tight, and slim ducted units hide above the ceiling and feed a short run of small ducts to a couple of rooms, with only grilles showing.",
+          "When you want several rooms on one outdoor unit, a multi-zone outdoor unit connects a mix of these indoor styles, each with its own temperature setting. Hyper-Heat is worth considering if the system will be your main source of heat, such as in an addition, an ADU or a home you are taking off gas. The right type depends on the room, the wall or ceiling you can use, and how many zones you want, so we usually walk through two or three layouts at the visit.",
+        ],
+      },
+      {
+        heading: "Mitsubishi Mini Split Installation and Service",
+        body: [
+          "Installation starts with a visit to look at each room, the electrical panel and the outdoor location, followed by a load calculation so the equipment is matched to the space instead of guessed. On installation day we mount the indoor units, make a small opening in the wall for each line set, run the refrigerant and condensate lines, and set the outdoor unit on a pad or bracket. We then pull a vacuum on the lines, open the system, check airflow and heating and cooling performance, and register it with Mitsubishi so the warranty is on file. One indoor unit with a short line-set run can often be finished in a day, while multi-zone jobs with long runs take longer.",
+          "Service matters as much as the install. Filters and coils on both the indoor and outdoor units need regular cleaning, and a technician who knows the equipment can read its error codes and test it properly if something goes wrong. For a system that is not cooling or heating the way it should, see our Mini Split Repair page. Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week. Diagnostic fee waived with any repair.",
+        ],
+      },
+    ],
+    included: [
+      "In-home assessment with a room-by-room load calculation",
+      "Indoor and outdoor units matched to your rooms from the Mitsubishi Electric line",
+      "Mounting and line-set routing, with a small wall opening for each wall-mounted unit",
+      "Electrical connection, condensate drain and vacuum-tested refrigerant lines",
+      "Start-up testing of airflow, cooling and heating modes before we leave",
+      "Warranty registration with Mitsubishi Electric and a walkthrough of the remote",
+    ],
+    signs: [
+      "A room addition, garage conversion or ADU with no ductwork",
+      "A bedroom or office that never matches the temperature of the rest of the house",
+      "A loud, weak or aging window unit or wall unit you want to replace",
+      "A space heater or wall furnace doing the work of a real heating system",
+      "Ducts in a hot attic that lose much of the cooling before it reaches the room",
+      "A home you are taking off gas and need a heat source that works all winter",
+    ],
+    brands: ["Mitsubishi Electric", "M-Series", "P-Series", "Hyper-Heat (H2i)"],
+    faqs: [
+      {
+        q: "Are Mitsubishi mini splits worth it compared with other brands?",
+        a: "For many homeowners, yes. Mitsubishi systems are known for quiet indoor units, steady temperature control and a wide range of indoor styles, and they are among the first brands people compare when shopping. A lower-priced brand can make sense for a rarely used room, so we will tell you honestly which tier fits your use.",
+      },
+      {
+        q: "What does it mean that Promax is a Mitsubishi Electric Diamond Contractor?",
+        a: "It means our technicians have gone through Mitsubishi's factory training. It also means a system we install and register is eligible for the extended manufacturer warranty of up to 12 years on parts and compressor, which Mitsubishi offers only through its qualified contractors. Registration and warranty terms apply, and we go over them with you at the estimate.",
+      },
+      {
+        q: "Do Mitsubishi mini splits heat well in a San Jose winter?",
+        a: "Yes. The systems we install are heat pumps, so they heat as well as they cool. Hyper-Heat models hold full heating capacity down to 5°F, well below the coldest night in the Bay Area, so one system can serve as your primary heat.",
+      },
+      {
+        q: "How much does a Mitsubishi mini split cost in San Jose?",
+        a: "Typical installed prices run about $4,500–$8,000 for a single-zone system and $12,000–$25,000 or more for multi-zone, confirmed on site after we see the rooms and the line-set routes. We check every rebate and incentive you qualify for at your free estimate.",
+      },
+      {
+        q: "How long does installation take?",
+        a: "A single-zone system is typically installed and running in a day. Multi-zone systems with several indoor units or long line-set runs can take an extra day or two. Free in-home estimates on new systems and replacements, and we give you a realistic schedule at the estimate.",
+      },
+      {
+        q: "Can you service a Mitsubishi mini split that someone else installed?",
+        a: "Yes. Our technicians are trained on Mitsubishi equipment, so we can diagnose and repair systems we did not install, including error codes, drain problems and refrigerant issues. Returning customers get 15% off labor on repair and maintenance visits. Diagnostic fee waived with any repair.",
+      },
+    ],
+  },
+  {
+    slug: "furnace-maintenance",
+    keyword: "Furnace Maintenance",
+    equipment: "Furnace",
+    name: "Furnace Maintenance",
+    h1: "Furnace Maintenance & Tune-Ups in San Jose, CA",
+    title: "Furnace Maintenance San Jose | $99 Tune-Up | Promax",
+    metaDesc:
+      "Furnace maintenance in San Jose: burner, flame sensor, heat exchanger and carbon monoxide checks. $99 tune-up for new customers. Call (669) 777-1997 to book.",
+    sub: "A gas furnace sits idle for months and then has to run safely on the first cold night, so a yearly tune-up checks both the parts that fail and the ones that can hurt you.",
+    image: "/images/furnace-photo-min.jpg",
+    kind: "maintenance",
+    parent: "furnace",
+    body: [
+      "A gas furnace spends most of a Bay Area year switched off. Dust settles on the burners, the flame sensor picks up a thin film, and the filter clogs during the months nobody thinks about heat. Furnace maintenance is a hands-on visit that cleans and tests those parts before the first cold morning, so the first call for heat does not turn into a no-heat call.",
+      "Our technician works through the furnace in the order the gas and air actually travel: thermostat signal, igniter, burners, flame, heat exchanger, venting, blower and safety controls. Along the way we measure gas pressure and temperature rise, then finish with a combustion analysis and a carbon monoxide test. You get a written report that says what we cleaned, what we measured and what, if anything, is wearing out. We service Bryant, Carrier, Trane, Lennox, Rheem, Goodman and Daikin furnaces, and we are a Bryant Factory Authorized Dealer.",
+    ],
+    sections: [
+      {
+        heading: "What a Furnace Maintenance Visit Covers",
+        body: [
+          "We start at the thermostat, confirming it calls for heat and that its settings match the furnace. Then we open the burner compartment, look at the igniter for cracks, clean dust and rust flakes off the burners, and clean the flame sensor. The flame sensor is a thin metal rod, and when it is coated the furnace lights, then shuts off after a few seconds. We also check that the gas valve opens and closes cleanly and measure the manifold gas pressure against the nameplate.",
+          "Next comes the air side and the safety side. We inspect the heat exchanger for cracks and rust where it can be reached, check the flue and vent pipe for gaps, corrosion and proper slope, and test the inducer fan and pressure switches. High-efficiency models also get a look at the condensate trap and drain. We look over the blower wheel and motor, check the filter, measure the temperature rise across the furnace, and confirm the limit and rollout switches shut the burners down when they should.",
+        ],
+      },
+      {
+        heading: "Furnace Maintenance Timing and the $99 Tune-Up",
+        body: [
+          "The best time to book furnace maintenance is early fall, from September into November, before the first real cold snap. A tune-up that finds a worn igniter in October lets you fix it on a normal schedule instead of on a cold night. Once a year is the right interval for most homes. An older furnace, or one that runs much of the day, is worth a second look each spring.",
+          "New customers can book our Precision AC or Furnace Tune-Up for $99. It is priced per system, for new customers only, and it cannot be combined with other offers. Returning customers get 15% off labor on repair and maintenance visits. Most other visits scheduled within 1–2 days, and we call back within one business hour, 7 AM – 10 PM.",
+        ],
+      },
+      {
+        heading: "Furnace Safety, Carbon Monoxide and What Happens Next",
+        body: [
+          "The reason to take furnace maintenance seriously is safety more than comfort. A cracked heat exchanger or a blocked flue can let combustion gases, including carbon monoxide, into the house, and you cannot see or smell carbon monoxide. That is why every visit includes a carbon monoxide test and a close look at the venting, and why we show you photos of anything that looks wrong rather than just describing it. Keep working CO alarms near bedrooms, and replace any that are past the date printed on them.",
+          "If you ever smell gas, leave the house and call 911 or your gas utility from outside, and do not flip switches on the way out. If a CO alarm sounds, get everyone outdoors and call 911. If the tune-up turns up a failing part, the next step is priced before any work starts. A worn igniter or a dirty sensor is often handled right then, and bigger repairs go through Furnace Repair, with the diagnostic fee waived with any repair. If the heat exchanger is cracked or the furnace is near the end of its life, we go over the options honestly, and Furnace Installation starts with a free in-home estimate. If your furnace stops working before your appointment, our Emergency page explains what to do.",
+        ],
+      },
+    ],
+    included: [
+      "Thermostat check, with a test of the call for heat",
+      "Igniter inspection, burner cleaning and flame sensor cleaning",
+      "Heat exchanger inspection for cracks, rust and hot spots where it can be reached",
+      "Gas pressure measurement and gas valve operation test",
+      "Flue and vent inspection, inducer and pressure switch test",
+      "Blower and filter check, temperature rise reading, combustion analysis and carbon monoxide test, with a written report",
+    ],
+    signs: [
+      "The furnace has not had a professional tune-up in the last 12 months, or you cannot remember the last one",
+      "It lights and then shuts off after a few seconds, which often points to a dirty flame sensor",
+      "The flame looks yellow or flickering instead of steady blue",
+      "You hear banging, rattling, squealing or a long delay before the burners light",
+      "Some rooms stay cold, or the heat blows weakly out of the registers",
+      "Heating bills are rising, or a burning dust smell lingers well past the first hour of the season's first heating cycle",
+    ],
+    brands: ["Bryant", "Carrier", "Trane", "Lennox", "Rheem", "Goodman", "Daikin"],
+    faqs: [
+      {
+        q: "What is included in a furnace tune-up?",
+        a: "We check the thermostat, igniter, burners, flame sensor, gas valve and gas pressure, then inspect the heat exchanger, flue, inducer, blower and safety switches. We also check the filter and measure the temperature rise. The visit finishes with a combustion analysis, a carbon monoxide test and a written report.",
+      },
+      {
+        q: "How much is a furnace tune-up in San Jose?",
+        a: "New customers can book our Precision AC or Furnace Tune-Up for $99. It is per system, for new customers only, and it cannot be combined with other offers. Returning customers get 15% off labor on repair and maintenance visits.",
+      },
+      {
+        q: "How often should I have my furnace serviced?",
+        a: "Once a year is the usual interval, and early fall is the best time. A furnace more than about 10 years old, or one that runs much of the day, can use an extra check in spring. Changing the filter between visits helps too.",
+      },
+      {
+        q: "Is furnace maintenance different from AC maintenance?",
+        a: "Yes. A furnace burns gas, so the visit centers on the burners, flame sensor, heat exchanger, venting and carbon monoxide safety. Cooling work focuses on refrigerant and coils, which is covered under AC Maintenance. If you have both, they are usually booked as separate visits in the right seasons.",
+      },
+      {
+        q: "Can a tune-up fix a furnace that is already acting up?",
+        a: "Often a cleaning solves small problems, such as a dirty flame sensor or dusty burners. If a part has failed, we tell you what it is and price the repair before starting. Diagnostic fee waived with any repair.",
+      },
+      {
+        q: "How do I book furnace maintenance?",
+        a: "Call (669) 777-1997 or send a request through the site, and tell us the make and age of the furnace if you know them. Most other visits scheduled within 1–2 days, and we call back within one business hour, 7 AM – 10 PM. If the furnace is not heating at all, tell us: we offer same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week.",
+      },
+    ],
+  },
+  {
+    slug: "emergency-furnace-repair",
+    keyword: "Emergency Furnace Repair",
+    equipment: "Furnace",
+    name: "Emergency Furnace Repair",
+    h1: "Emergency Furnace Repair in San Jose, CA",
+    title: "Emergency Furnace Repair San Jose | 7 Days | Promax",
+    metaDesc:
+      "Emergency furnace repair in San Jose for no heat or a furnace that won't stay lit. Same-day service for no-heat calls, 7 days a week. Call (669) 777-1997.",
+    sub: "No heat on a cold night? Call any day from 7 AM to 10 PM. Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week.",
+    image: "/images/furnace-photo-min.jpg",
+    kind: "repair",
+    parent: "furnace",
+    body: [
+      "A furnace that quits on a cold night is more than an inconvenience, especially with a baby, an older relative, or someone with a health condition at home. That is what we mean by emergency furnace repair: the heat is out, or the furnace is doing something unsafe, and waiting for a convenient appointment isn't realistic. We are not a round-the-clock service, and we would rather say so up front than have you find out at midnight. We take calls and run service every day from 7:00 AM to 10:00 PM.",
+      "For heating failures our promise is same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week. If you reach us outside those hours, we call back within one business hour, 7 AM – 10 PM. A gas smell or a carbon monoxide alarm is different and never waits for us, so those go to 911 first, as the next section explains. If the furnace is also making a noise or smell you haven't noticed before, tell the dispatcher when you call so we can send the right technician with the right parts.",
+    ],
+    sections: [
+      {
+        heading: "Emergency Furnace Repair Safety: Gas Smell and Carbon Monoxide",
+        body: [
+          "If you smell gas, often described as rotten eggs, or a carbon monoxide alarm is sounding, get everyone out of the house right away, pets included. Don't stop to look for the cause, and don't flip switches, light anything, or use a garage door opener on your way out. Once you are outside and away from the building, call 911, then call PG&E's gas emergency line from outside as well. Look up that number on your PG&E bill or their website today and save it in your phone, so you are not searching for it in the moment. Please don't call us first, because a gas leak or carbon monoxide needs the fire department and the gas utility before it needs a furnace technician.",
+          "Carbon monoxide has no smell, so the alarm is your only warning, and it should be treated as real even if nobody feels sick. Keep the furnace off and stay out until the responders say the house is safe. After that, we can inspect the furnace, venting, and heat exchanger to find where the gas came from, and a furnace that let combustion gases into the home should stay off until it is repaired. Shut the furnace off at its switch for a strong burning smell, smoke, melted wiring, or soot around the cabinet, and while you wait for heat, never warm the house with an oven, gas range, or grill, because they put out carbon monoxide.",
+        ],
+      },
+      {
+        heading: "What to Check Before Calling for Emergency Furnace Repair",
+        body: [
+          "A few quick checks fix some no-heat calls, and none of them need tools. Make sure the thermostat is set to Heat, a few degrees above the room temperature, and replace its batteries if it uses them. Look at the air filter, because one that is clogged solid can make a furnace overheat and shut itself off. Then check the furnace power switch, which looks like an ordinary light switch on or near the unit and is easy to flip by accident, and the breaker in your panel. Finally, make sure the front panel is seated firmly, since most furnaces have a door switch that cuts the burners when the panel is loose.",
+          "Reset a breaker once at most, and if it trips again right away, leave it off and call us. Don't remove sealed panels, don't try to relight burners, and don't bypass any safety switch. If the furnace starts, runs a minute or two, and shuts down again, tell us, because short-cycling often points to a dirty flame sensor, a restricted vent, or overheating. Also mention any water around the furnace, which on a high-efficiency model is often a blocked condensate drain. If you use an electric space heater while you wait, plug it straight into the wall, keep it clear of bedding and curtains, and don't leave it running unattended.",
+        ],
+      },
+      {
+        heading: "How Our Emergency Furnace Repair Visit Works",
+        body: [
+          "The technician starts with a safety check of the venting and heat exchanger and a carbon monoxide reading, then works through the furnace in order: power, thermostat signal, igniter, flame sensor, gas valve, pressure switch, blower, and controls. You get a plain explanation of what failed and a firm price before any repair begins, and nothing is replaced until you approve it. If the part is on the truck, the repair is usually finished during the visit. Diagnostic fee waived with any repair. The price is set on site after diagnosis because it depends on the part and the furnace.",
+          "Sometimes the honest answer is that the furnace has reached the end of its life. A cracked heat exchanger, or repeated breakdowns in the same season, can make repair a poor use of your money. In those cases we put the repair cost next to the cost of replacement so you can decide with real numbers, and Furnace Installation explains how we size and install a new unit. Free in-home estimates on new systems and replacements. For heating problems that can wait a day or two, see Furnace Repair, where most other visits are scheduled within 1–2 days. Air conditioning and water heater emergencies are covered on our Emergency page.",
+        ],
+      },
+    ],
+    included: [
+      "Same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week",
+      "Safety check first: venting, heat exchanger, and a carbon monoxide reading before the furnace runs",
+      "Full diagnosis of igniter, flame sensor, gas valve, pressure switch, blower, and control board",
+      "Trucks stocked with common igniters, flame sensors, motors, and capacitors for no-heat calls",
+      "Diagnostic fee waived with any repair",
+      "A firm price you approve before any repair begins",
+    ],
+    signs: [
+      "No heat at all, or the vents blow cold air on a cold night",
+      "A gas smell or a carbon monoxide alarm (leave the house and call 911 first)",
+      "The furnace starts, runs briefly, and shuts off again",
+      "A burning smell, smoke, or scorched wiring near the furnace",
+      "Water pooling around the furnace or a leaking condensate drain",
+      "Loud banging, squealing, or grinding when the burners or blower start",
+    ],
+    brands: ["Bryant", "Carrier", "Trane", "Lennox", "Rheem", "Goodman"],
+    faqs: [
+      {
+        q: "Can you come out in the middle of the night?",
+        a: "No. We work every day from 7:00 AM to 10:00 PM, and we don't send technicians overnight. Within those hours our promise is same-day service for no-cool, no-heat and no-hot-water calls, 7 days a week. Outside them, we call back within one business hour, 7 AM – 10 PM.",
+      },
+      {
+        q: "I smell gas near my furnace. What should I do?",
+        a: "Leave the house immediately with everyone inside, and don't flip switches or use anything that could spark on your way out. Once you are outside and away from the building, call 911 and then PG&E. Don't call us until the responders say the home is safe, and then we can find out what failed.",
+      },
+      {
+        q: "My carbon monoxide alarm went off. Is it an emergency?",
+        a: "Yes. Get everyone outside into fresh air and call 911 from outside, especially if anyone feels dizzy, has a headache, or feels sick. Keep the furnace off and don't go back in until the fire department says the house is clear. We can inspect the furnace and venting afterward to find the source.",
+      },
+      {
+        q: "What should I check before I call about no heat?",
+        a: "Make sure the thermostat is on Heat and set above room temperature, and replace its batteries if it has them. Check the air filter, the furnace power switch, the breaker, and that the front panel is seated firmly. If none of that restores heat, call us and tell the dispatcher what you tried, which helps us bring the right parts.",
+      },
+      {
+        q: "How much does emergency furnace repair cost?",
+        a: "The price depends on what failed, so we quote it on site after diagnosis, and you approve it before any work starts. Diagnostic fee waived with any repair. Returning customers also get 15% off labor on repair and maintenance visits.",
+      },
+      {
+        q: "When is it better to replace the furnace than repair it?",
+        a: "Replacement makes sense when the heat exchanger is cracked, when the furnace is old and failing repeatedly, or when the repair costs close to the price of a new unit. We show you both numbers and let you choose. Free in-home estimates on new systems and replacements.",
+      },
+    ],
+  },
+  {
+    slug: "heat-pump-maintenance",
+    keyword: "Heat Pump Maintenance",
+    equipment: "Heat Pump",
+    name: "Heat Pump Maintenance",
+    h1: "Heat Pump Maintenance in San Jose, CA",
+    title: "Heat Pump Maintenance San Jose, CA | Promax",
+    metaDesc:
+      "Heat pump maintenance in San Jose: coil cleaning, refrigerant check, and defrost and reversing valve tests in both modes. Call (669) 777-1997 to book.",
+    sub: "A heat pump heats and cools your home all year, so it needs a checkup before each hard season. We service ducted systems and mini splits in spring and fall.",
+    image: "/images/services/heat-pump-outdoor-unit.jpg",
+    kind: "maintenance",
+    parent: "heat-pump",
+    body: [
+      "A heat pump does the work of two machines. In summer it moves heat out of your house like an air conditioner, and in winter it reverses and pulls heat in from outdoor air. That means the same outdoor unit and indoor coil run through most of the year, not just a few hot weeks. Dirt, a slow refrigerant leak, or a weak capacitor that a furnace-and-AC pair might carry for a season can wear a heat pump down faster.",
+      "Our heat pump maintenance visit is built around that two-season workload. We clean the coils, check the refrigerant charge, test the defrost cycle and reversing valve, and inspect the drain, wiring, and filters. On ductless systems we also clean the filters and the blower wheel inside each indoor head. You get a written report of what we measured, so you know where the system stands before the season it has to carry.",
+    ],
+    sections: [
+      {
+        heading: "What Heat Pump Maintenance Includes",
+        body: [
+          "Outdoors, we clear leaves and debris from around the unit, clean the outdoor coil, and check the fan motor, contactor, and capacitor while the system is running. We also make sure the base pan can drain, because the water from defrost has to leave the unit or it can refreeze. Indoors, we inspect the indoor coil, which collects dust and can grow slime when the filter has been neglected. A dirty coil on either side makes the compressor work harder to move the same amount of heat, which shows up as longer run times and higher bills.",
+          "Then we put the system through its paces. We check the refrigerant charge against the manufacturer's numbers. A sealed system does not use up refrigerant, so a low reading means a leak to find rather than something to top off and forget. We switch between heating and cooling to confirm the reversing valve shifts cleanly, run a defrost test, and measure the temperature split across the indoor coil in each mode. We also tighten electrical connections, flush the condensate drain, and check or replace the filter.",
+        ],
+      },
+      {
+        heading: "Why Heat Pump Maintenance Matters More Than Furnace and AC Service",
+        body: [
+          "A furnace sits idle all summer and an air conditioner sits idle all winter. A heat pump gets no such rest, so it logs far more run hours than either one alone. The parts that cycle most are the ones that tend to fail first: capacitors, contactors, fan motors, and the reversing valve. Catching a weak part during a scheduled visit costs less than losing heat on a cold morning.",
+          "Defrost is the other reason. On a cold, damp night the outdoor coil can frost over, and the system has to melt that ice without leaving you cold indoors. If a sensor, the reversing valve, or the control board is failing, ice builds up and heating output drops until the unit shuts down. Testing defrost before winter, not during it, is one of the most useful checks we do. If a visit does turn up a failing part, Heat Pump Repair covers the fix, and we explain the price before any work begins.",
+        ],
+      },
+      {
+        heading: "Heat Pump Maintenance Schedule, Timing and Cost",
+        body: [
+          "Book one visit in spring, before the first stretch of hot afternoons, and one in fall, before nights turn cold. The spring visit puts the cooling side first and the fall visit puts defrost and heating first, but both visits check both modes. Check your equipment warranty paperwork for its service requirements, and keep each report we give you as a dated record of the work.",
+          "Our $99 tune-up special is the Precision AC or Furnace Tune-Up for new customers, and it does not apply to heat pumps or mini splits. Heat pump and mini split tune-ups are priced at booking, once we know the system type, how many indoor heads there are, and how easy the equipment is to reach. Returning customers get 15% off labor on repair and maintenance visits. For furnace and AC tune-ups, see HVAC Maintenance, and if a ductless head fails, Mini Split Repair is the page for that.",
+        ],
+      },
+    ],
+    included: [
+      "Outdoor coil cleaning and a check of the fan motor, capacitor, and contactor under load",
+      "Indoor coil inspection, condensate drain flush, and a check that the outdoor base pan drains",
+      "Refrigerant charge check against the manufacturer's specifications",
+      "Defrost test and reversing valve test in both heating and cooling mode",
+      "Electrical connection tightening and thermostat operation check",
+      "Filter check, plus filter and blower wheel cleaning on ductless indoor heads",
+    ],
+    signs: [
+      "Heating or cooling output has dropped compared with last year",
+      "The outdoor unit is covered in ice that stays after the defrost cycle",
+      "The system runs longer than it used to to reach the set temperature",
+      "Water drips or pools near the indoor unit or the drain line",
+      "Musty smells or weaker airflow from the vents or ductless heads",
+      "It has been a year or more since anyone serviced the heat pump",
+    ],
+    brands: ["Mitsubishi Electric", "Bryant", "Gree", "Daikin", "Carrier", "Trane", "Lennox"],
+    faqs: [
+      {
+        q: "How often should a heat pump be serviced?",
+        a: "Twice a year works for most San Jose homes, once in spring and once in fall. A heat pump runs in both heating and cooling seasons, so it gets more use than a separate furnace or AC. If you only book one visit, fall is a good choice because it covers defrost and heating before the cold weather.",
+      },
+      {
+        q: "How much does heat pump maintenance cost?",
+        a: "Heat pump and mini split tune-ups are priced at booking, because the cost depends on the system type and the number of indoor heads. The $99 special is for AC and furnace tune-ups only and does not cover heat pumps. Returning customers get 15% off labor on repair and maintenance visits.",
+      },
+      {
+        q: "What should I do between maintenance visits?",
+        a: "Check the filter monthly and replace or wash it when it looks dirty. Keep the outdoor unit clear of leaves, weeds, and stored items, with a couple of feet of open space around it. If your ductless heads have washable filters, rinse them as the manufacturer directs. Turn the power off before rinsing the outdoor coil gently with a garden hose, and never use a pressure washer, which bends the fins.",
+      },
+      {
+        q: "Is it normal for my outdoor unit to ice up in winter?",
+        a: "A thin layer of frost that clears during the defrost cycle is normal, and you may see steam or water as it melts. Thick ice that stays on the coil or keeps building is not normal and points to a sensor, valve, airflow, or refrigerant problem. Turn the system off and call us. Do not chip at the ice or pour hot water on it, which can damage the coil.",
+      },
+      {
+        q: "Do you maintain ductless mini split heat pumps?",
+        a: "Yes. For ductless systems we clean the filters and the blower wheel in each indoor head, check the drain, and test the outdoor unit in both modes. A dirty blower wheel is a common cause of weak airflow, noise, and musty smells. Mini splits are priced at booking, not under the $99 special.",
+      },
+      {
+        q: "Can you service a heat pump you did not install?",
+        a: "Yes. We service heat pumps from Mitsubishi Electric, Bryant, Gree, Daikin, Carrier, Trane, and Lennox, whoever installed them. If a failing part turns up, we explain the options and the price before any repair starts. We call back within one business hour, 7 AM – 10 PM, to set up a visit.",
+      },
+    ],
+  },
 ];
 
 export const primaryServices = services.filter((s) => s.primary);
 
 // Real per-service banner photos (darkened action shots) from the old site.
 const bannerMap: Record<string, string> = {
+  "mitsubishi-mini-split": "/images/duc-photo-min.jpg",
+  "mini-split-installation": "/images/duc-photo-min.jpg",
+  "furnace-maintenance": "/images/furnace-photo-min.jpg",
+  "heat-pump-maintenance": "/images/heat-pump-photo-min.jpg",
+  "emergency-furnace-repair": "/images/furnace-photo-min.jpg",
   hvac: "/images/photo_hvac-min.jpg",
   "hvac-repair": "/images/high-photo-min.jpg",
   "hvac-installation": "/images/high-photo-min.jpg",

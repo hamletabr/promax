@@ -62,7 +62,7 @@ const related = (await getCollection("blog"))
       </div>
 
       <div class="bpost__cta">
-        <h2>Ready for real numbers?</h2>
+        <p class="bpost__cta-title">Ready for real numbers?</p>
         <p>Get an instant ballpark for your home, or talk to a licensed local pro — free, 7 days a week.</p>
         <div class="bpost__cta-btns">
           <CallButton />
@@ -109,8 +109,11 @@ const related = (await getCollection("blog"))
     margin-top: 44px; background: var(--bg-dark); border-radius: var(--radius-lg);
     padding: 36px; text-align: center;
   }
-  .bpost__cta h2 { color: #fff; margin-bottom: 6px; }
-  .bpost__cta p { color: var(--ondark-muted); margin-bottom: 22px; }
+  .bpost__cta-title {
+    font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em;
+    font-size: clamp(2rem, 3.8vw, 3rem); color: #fff; margin: 0 0 6px; text-wrap: balance;
+  }
+  .bpost__cta p:not(.bpost__cta-title) { color: var(--ondark-muted); margin-bottom: 22px; }
   .bpost__cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
   .bpost__related { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 28px; }

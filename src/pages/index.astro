@@ -62,7 +62,7 @@ const moreServices = primaryServices.length > homeServices.length;
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">HVAC in San Jose, CA</span>
-        <h2>Our Services</h2>
+        <h2>Our HVAC Services</h2>
         <p>Repair, installation, maintenance &amp; replacement for every part of your home comfort system.</p>
       </div>
       <div class="grid cols-4 svc-grid">
@@ -96,7 +96,7 @@ const moreServices = primaryServices.length > homeServices.length;
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">About Promax</span>
-        <h2>A Licensed Local Team You Can Trust</h2>
+        <h2>A Licensed Local HVAC Team You Can Trust</h2>
         <p>
           Promax Service Group is a licensed, EPA-certified HVAC contractor serving San Jose and the greater Bay Area.
           As a <strong>Mitsubishi Diamond Contractor</strong> and <strong>Bryant Factory Authorized Dealer</strong>,
@@ -137,11 +137,18 @@ const moreServices = primaryServices.length > homeServices.length;
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Service Area</span>
-        <h2>San Jose &amp; Neighboring Areas</h2>
+        <h2>HVAC Service Areas: San Jose &amp; Neighboring Cities</h2>
         <p>Proudly serving homeowners and businesses across Silicon Valley and the Peninsula.</p>
       </div>
       <div class="area reveal">
-        <img class="area__map" src="/images/map.jpg" alt="Promax service area map — San Jose and the Bay Area" loading="lazy" decoding="async" width="820" height="716" />
+        <div class="area__map">
+          <iframe
+            src="https://www.google.com/maps?ll=37.385,-122.04&z=10&output=embed"
+            title="Map of the Promax Service Group service area: San Jose, Santa Clara County and nearby Peninsula and East Bay cities"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
         <div class="loc-grid">
           {locations.map((l) => (
             <a href={`/locations/${l.slug}`} class="loc">📍 {l.city}</a>
@@ -153,7 +160,7 @@ const moreServices = primaryServices.length > homeServices.length;
 
   <BlogTeaser />
 
-  <FAQ />
+  <FAQ heading="Frequently Asked HVAC Questions" />
 
   <CallBanner heading="Ready to get comfortable? Contact Promax today." />
 </Layout>
@@ -254,7 +261,8 @@ const moreServices = primaryServices.length > homeServices.length;
 
   /* Service area */
   .area { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
-  .area__map { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .area__map { position: relative; width: 100%; aspect-ratio: 820 / 716; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; background: var(--bg-deep); }
+  .area__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .loc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .loc { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; color: var(--slate); font-weight: 500; font-size: .95rem; transition: .18s ease; }
   .loc:hover { background: var(--orange-deep); color: #fff; border-color: var(--orange-deep); transform: translateY(-2px); }

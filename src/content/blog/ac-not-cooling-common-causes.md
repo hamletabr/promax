@@ -11,11 +11,11 @@ It's 95° in San Jose, your AC is running non-stop, and the house isn't getting 
 
 ## 1. A clogged air filter — check this first (free)
 
-A packed filter chokes airflow, and low airflow can even freeze the indoor coil. Pull your filter and hold it up to a light: if you can't see light through it, replace it, set the fan to ON to thaw any ice, and give the system a few hours.
+A packed filter chokes airflow, and low airflow can even freeze the indoor coil. Pull your filter and hold it up to a light: if you can't see light through it, replace it, set the fan to ON to thaw any ice, and give the system a few hours. In most San Jose homes a 1-inch filter lasts one to three months — less with pets, remodeling dust or wildfire smoke — so check it monthly through the summer. If the coil ices up again with a clean filter in place, the cause is further down this list, usually low refrigerant or a failing blower, and it's time to call.
 
 ## 2. Thermostat settings or dead batteries (free–$)
 
-It sounds silly until it's the fix: make sure it's on COOL, the setpoint is below room temperature, and the batteries are fresh. A blank or unresponsive thermostat can also mean a tripped float switch — which brings us to…
+It sounds silly until it's the fix: make sure it's on COOL, the setpoint is below room temperature, and the batteries are fresh. Check that the fan is set to AUTO rather than ON, too — on ON the fan keeps running between cooling cycles and blows room-temperature air that feels like the AC has quit. A blank or unresponsive thermostat can also mean a tripped float switch — which brings us to…
 
 ## 3. Clogged condensate drain (~$150–$300)
 

@@ -2,6 +2,7 @@
 export type FaqItem = { q: string; a: string };
 interface Props {
   items?: FaqItem[]; // pass page-specific FAQs; falls back to the general set
+  heading?: string;  // section heading; name the page's topic so the H2 says what the questions are about
 }
 
 const defaults: FaqItem[] = [
@@ -24,6 +25,7 @@ const defaults: FaqItem[] = [
 ];
 
 const faqs = Astro.props.items?.length ? Astro.props.items : defaults;
+const heading = Astro.props.heading ?? "Frequently Asked Questions";
 
 // FAQPage rich-result structured data
 const faqSchema = {
@@ -41,12 +43,14 @@ const faqSchema = {
   <div class="container faq">
     <div class="section-head">
       <span class="eyebrow">Q & A</span>
-      <h2>Frequently Asked Questions</h2>
+      <h2>{heading}</h2>
     </div>
     <div class="faq__list">
       {faqs.map((f) => (
         <details class="faq__item">
-          <summary>{f.q}</summary>
+          {/* Each question is an <h3> inside the accordion label, so screen readers
+              and search/AI summarisers can navigate the FAQ by heading. */}
+          <summary><h3>{f.q}</h3></summary>
           <p>{f.a}</p>
         </details>
       ))}
@@ -59,8 +63,11 @@ const faqSchema = {
   .faq__item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; padding: 4px 22px; }
   .faq__item summary {
     cursor: pointer; font-family: var(--font-head); font-weight: 600; color: var(--slate);
-    padding: 16px 0; list-style: none; position: relative;
+    padding: 16px 28px 16px 0; list-style: none; position: relative;
   }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  /* the heading is for structure only — it inherits the label's look */
+  .faq__item summary h3 { display: inline; margin: 0; font: inherit; color: inherit; letter-spacing: 0; line-height: inherit; }
   .faq__item summary::after { content: "+"; position: absolute; right: 0; color: var(--orange); font-size: 1.4rem; }
   .faq__item[open] summary::after { content: "–"; }
   .faq__item p { color: var(--muted); margin: 0 0 16px; }

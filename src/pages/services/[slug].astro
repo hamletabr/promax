@@ -24,6 +24,7 @@ const escapeHtml = (t: string) =>
 const linkTargets = [
   ...services.filter((s) => s.slug !== service.slug).map((s) => ({ text: s.name, href: `/services/${s.slug}/` })),
   { text: "Emergency page", href: "/emergency/" },
+  { text: "Our Work page", href: "/our-work/" },
 ].sort((a, b) => b.text.length - a.text.length);
 function linkSiblings(paragraph: string): string {
   const taken: { start: number; end: number; href: string }[] = [];
@@ -70,6 +71,15 @@ const lc = (name: string) =>
   name.split(" ").map((w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase())).join(" ");
 const svcName = lc(service.name);
 
+// The phrase section headings are built from. `keyword` is the fuller search
+// phrase for the page ("Air Conditioner Repair", "Heat Pump Installation");
+// the short `name` ("AC Repair", "Heat Pump") stays for nav, buttons and body.
+const topicOf = (s: Service) => s.keyword ?? s.name;
+const topic = topicOf(service);
+const signsHeading =
+  service.signsHeading ??
+  (service.kind === "install" || /installation$/i.test(topic) ? `Signs It's Time for ${topic}` : `Signs You Need ${topic}`);
+
 // ── Kind-specific checklist beside the service image (replaces the old
 // generic 6-card benefits grid). Every promise string comes from
 // site.promises — never restated here. The intro paragraph above the list is
@@ -88,7 +98,7 @@ function benefitsFor(s: Service): Variant {
     case "repair":
       return {
         eyebrow: "Fast, Reliable Repair",
-        heading: `${s.name}, Done Right`,
+        heading: `${topicOf(s)}, Done Right`,
         intro: `Every ${n} visit is built around three things: finding the real cause, fixing it with parts already on the truck, and getting a licensed technician to your door fast. ${site.promises.repair}. ${site.promises.diagnostic}.`,
         items: [
           "Fully stocked trucks carry parts for most repairs on the first visit",
@@ -102,7 +112,7 @@ function benefitsFor(s: Service): Variant {
     case "install":
       return {
         eyebrow: "New System Installation",
-        heading: `${s.name}, Built to Last`,
+        heading: `${topicOf(s)}, Built to Last`,
         intro: `Every ${n} starts with a plan: a system sized to your home, the permits and testing the job requires, and a written quote you can review before you commit. ${site.promises.estimate}. If you would rather spread out the cost, financing is available on approved credit.`,
         items: [
           "Proper load calculation, required permits, and HERS testing on every job",
@@ -114,7 +124,7 @@ function benefitsFor(s: Service): Variant {
     case "maintenance":
       return {
         eyebrow: "Preventive Maintenance",
-        heading: `${s.name}: What Every Visit Covers`,
+        heading: `${topicOf(s)}: What Every Visit Covers`,
         intro: `This is what a technician does on every ${n} visit: inspect the system, clean the parts that cost you efficiency, and leave you a written report of what we found. ${site.promises.repair}. ${site.promises.scheduled}. New customers can start with our $99 tune-up special, which covers a 21-point inspection, coil cleaning, a refrigerant check, and a written health report per system.`,
         items: [
           "Multi-point inspection of components, wiring, and refrigerant charge",
@@ -126,7 +136,7 @@ function benefitsFor(s: Service): Variant {
     case "overview":
       return {
         eyebrow: "Complete Coverage",
-        heading: `${s.name}, Done Right`,
+        heading: `${topicOf(s)}, Done Right`,
         intro: `Here is what our ${n} work covers: system design and installation, repairs on every major brand, seasonal maintenance, and licensed, EPA-certified technicians on every job. ${site.promises.repair}. ${site.promises.estimate}.`,
         items: [
           "Full-system design, sizing, and installation",
@@ -138,7 +148,7 @@ function benefitsFor(s: Service): Variant {
     default:
       return {
         eyebrow: "Why Homeowners Choose Promax",
-        heading: `${s.name}, Done Right`,
+        heading: `${topicOf(s)}, Done Right`,
         intro: `Here is what you get when you call Promax for ${n}: licensed, EPA-certified technicians and honest pricing from the first phone call. ${site.promises.callback}. ${site.promises.repair}.`,
         items: [
           "Licensed, EPA-certified technicians",
@@ -238,7 +248,13 @@ const serviceSchema = {
   description: service.metaDesc,
   serviceType: service.name,
   url: pageUrl,
-  provider: { "@id": `${site.url}/#business` },
+  provider: {
+    "@type": "HVACBusiness",
+    "@id": `${site.url}/#business`,
+    name: site.name,
+    telephone: site.phone,
+    url: site.url,
+  },
   areaServed: [{ "@type": "City", name: "San Jose" }, ...locations.map((l) => ({ "@type": "City", name: l.city }))],
   offers: { "@type": "Offer", priceCurrency: "USD", description: "Free on-site estimate" },
 };
@@ -273,8 +289,14 @@ const breadcrumbSchema = {
         <a href={`/services/${parentService.slug}`} class="svc-back">&larr; Back to {parentService.name} Overview</a>
       )}
       <span class="eyebrow">About This Service</span>
-      <h2>{service.name} in San Jose &amp; the Bay Area</h2>
+      <h2>{topic} in San Jose &amp; the Bay Area</h2>
       {service.body.map((p) => <p set:html={linkSiblings(p)} />)}
+      {(service.sections ?? []).map((sec) => (
+        <>
+          <h2 class="svc-intro__h2">{sec.heading}</h2>
+          {sec.body.map((p) => <p set:html={linkSiblings(p)} />)}
+        </>
+      ))}
       <div class="svc-intro__ctas">
         <a href={site.phoneHref} class="btn btn--primary">Call {site.phone}</a>
         <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--outline">Book Online</a>
@@ -313,7 +335,7 @@ const breadcrumbSchema = {
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">What's Included</span>
-          <h2>What's Included With {service.name}</h2>
+          <h2>What's Included With {topic}</h2>
           <p class="svc-intro-copy">
             Every {service.name.toLowerCase()} {service.kind === "install" ? "project" : "visit"} covers the items below, and the scope and price are confirmed in writing before any work starts.
             When it's finished the technician walks you through what was done and what to watch for. {site.promises.callback}.
@@ -331,7 +353,7 @@ const breadcrumbSchema = {
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Watch For This</span>
-          <h2>Signs You Need {service.name}</h2>
+          <h2>{signsHeading}</h2>
           <p>
             {signsCopy.lead} Call <a href={site.phoneHref}>{site.phone}</a> or <a href={site.bookingUrl} target="_blank" rel="noopener">book online</a>, {signsCopy.tail}
           </p>
@@ -348,7 +370,7 @@ const breadcrumbSchema = {
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Equipment We Trust</span>
-          <h2>Brands We {brandVerb[0].toUpperCase() + brandVerb.slice(1)}</h2>
+          <h2>{service.brandsHeading ?? `${service.equipment ? `${service.equipment} ` : ""}Brands We ${brandVerb[0].toUpperCase() + brandVerb.slice(1)}`}</h2>
           <p>{brandsCopy}</p>
         </div>
         <div class="svc-brands">
@@ -388,13 +410,14 @@ const breadcrumbSchema = {
 
   <ServiceArea alt={false} />
 
-  <FAQ items={service.faqs} />
+  <FAQ items={service.faqs} heading={`${topic}: Frequently Asked Questions`} />
 </Layout>
 
 <style>
   .promo-strip { margin-top: 36px; }
 
   .svc-intro { max-width: 820px; }
+  .svc-intro__h2 { margin-top: 1.4em; font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
   .svc-back { display: inline-block; margin-bottom: 16px; font-weight: 700; color: var(--orange-deep); }
   .svc-intro__ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 4px; }
   .svc-childrow {

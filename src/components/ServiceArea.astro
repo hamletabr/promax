@@ -20,15 +20,14 @@ const { alt = true } = Astro.props;
       </p>
     </div>
     <div class="sa__body">
-      <img
-        class="sa__map"
-        src="/images/map.jpg"
-        alt="Map of the Promax Service Group HVAC service area, covering San Jose, Santa Clara County and nearby Bay Area cities"
-        width="820"
-        height="716"
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="sa__map">
+        <iframe
+          src="https://www.google.com/maps?ll=37.385,-122.04&z=10&output=embed"
+          title="Map of the Promax Service Group service area: San Jose, Santa Clara County and nearby Peninsula and East Bay cities"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
       <nav class="sa__cities" aria-label="Cities we serve">
         <ul class="sa__list">
           <li><a href="/" class="sa__city">San Jose</a></li>
@@ -46,7 +45,10 @@ const { alt = true } = Astro.props;
   .sa__intro p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
   .sa__body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
-  .sa__map { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+  /* Interactive coverage map. The box reserves its space (no layout shift) and
+     the iframe only loads when it scrolls near the viewport. */
+  .sa__map { position: relative; width: 100%; aspect-ratio: 820 / 716; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; background: var(--bg-deep); }
+  .sa__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   .sa__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .sa__city {

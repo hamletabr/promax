@@ -27,9 +27,15 @@ If you installed qualifying equipment before the end of 2025, the credit still a
 
 The Home Electrification and Appliance Rebate program (HEEHRA) offers point-of-sale discounts on heat pumps for income-qualified households. As of early 2026, **HEEHRA's single-family funding is fully reserved statewide** — new point-of-sale discounts aren't available right now. We can add income-qualified households to a waitlist and apply the rebate to the project automatically if funds return.
 
-## Utility & regional extras (varies)
+## Utility & regional rebates (what's actually paying out)
 
-PG&E, Silicon Valley Clean Energy, and San José Clean Energy periodically offer additional incentives — duct sealing, smart thermostats, panel upgrades. These come and go; we track what's live so your quote reflects everything you can claim.
+These are the programs putting money back in South Bay homeowners' pockets right now, and which one applies depends on who supplies your electricity. The figures below are as of December 2026.
+
+**San José Clean Energy** (City of San José): the [EcoHome rebate](https://sanjosecleanenergy.org/ecohome-rebate/) pays $1,500 — $2,500 for income-qualified households — when a heat pump replaces a gas furnace. SJCE also runs a 0% EcoHome Payment Plan of up to $5,000, repaid on your PG&E bill, and Promax is on SJCE's eligible contractor list for it.
+
+**Silicon Valley Clean Energy** (Sunnyvale, Cupertino, Mountain View, Campbell, Los Altos, Los Gatos, Milpitas, Saratoga and the other SVCE communities): its [Home Rebates](https://svcleanenergy.org/home-rebates/) pay $2,000 for a heat pump that replaces a gas furnace and $2,500 for a heat pump water heater that replaces a gas one, with higher amounts for income-qualified households.
+
+Both programs share three rules that catch people out: you need approval or a reservation *before* any work starts, the gas furnace has to come out, and the money is only held for about 120 days. Apply first, install second. PG&E has no heat pump rebate of its own at the moment, and all of these amounts change with little notice — so we confirm what's live for your address and walk you through the application at your free estimate.
 
 ## What this means for your project in 2026
 
